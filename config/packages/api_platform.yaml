@@ -1,0 +1,29 @@
+api_platform:
+    title: 'MISPA E-commerce API'
+    description: 'API for MISPA E-commerce application'
+    version: 1.0.0
+
+    formats:
+        jsonld: ['application/ld+json']
+        json: ['application/json']
+
+    defaults:
+        pagination_items_per_page: 12
+        pagination_maximum_items_per_page: 100
+        pagination_client_items_per_page: true
+
+    mapping:
+        paths: ['%kernel.project_dir%/src/Entity']
+
+    swagger:
+        versions: [3]
+        api_keys:
+            apiKey:
+                name: Authorization
+                type: header
+
+    # On garde seulement les options valides pour OpenAPI
+    openapi:
+        contact:
+            name: 'Support MISPA'
+        # Suppression de path_definitions qui causait l'erreur
